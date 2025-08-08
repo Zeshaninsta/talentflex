@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+   /* Primary */
+    --color-primary-50: #ebf5ff;
+    --color-primary-100: #d0e2ff;
+    --color-primary-200: #a6c8ff;
+    --color-primary-300: #78a9ff;
+    --color-primary-400: #4589ff;
+    --color-primary-500: #0f62fe;
+    --color-primary-600: #0043ce;
+    --color-primary-700: #002d9c;
+    --color-primary-800: #001d6c;
+    --color-primary-900: #001141;
+
+    /* Secondary */
+    --color-secondary-50: #fdf6ff;
+    --color-secondary-100: #fbe6ff;
+    --color-secondary-200: #f4cfff;
+    --color-secondary-300: #e89cff;
+    --color-secondary-400: #da6cff;
+    --color-secondary-500: #c92aff;
+    --color-secondary-600: #a300cc;
+    --color-secondary-700: #7c0099;
+    --color-secondary-800: #5c0073;
+    --color-secondary-900: #3d004d;
+
+    /* Accent (Green) */
+    --color-accent-50: #eafaf1;
+    --color-accent-100: #c7f2da;
+    --color-accent-200: #9debc2;
+    --color-accent-300: #6de2a7;
+    --color-accent-400: #36d38f;
+    --color-accent-500: #00c374;
+    --color-accent-600: #00a864;
+    --color-accent-700: #008653;
+    --color-accent-800: #006642;
+    --color-accent-900: #004632;
+
+    /* Text Dark */
+    --color-text-dark-50: #f2f2f2;
+    --color-text-dark-100: #d9d9d9;
+    --color-text-dark-200: #bfbfbf;
+    --color-text-dark-300: #a6a6a6;
+    --color-text-dark-400: #8c8c8c;
+    --color-text-dark-500: #737373;
+    --color-text-dark-600: #595959;
+    --color-text-dark-700: #404040;
+    --color-text-dark-800: #262626;
+    --color-text-dark-900: #0d0d0d;
+
+    /* Background Light */
+    --color-bg-light-50: #ffffff;
+    --color-bg-light-100: #fdfdfd;
+    --color-bg-light-200: #f9f9f9;
+    --color-bg-light-300: #f0f0f0;
+    --color-bg-light-400: #e0e0e0;
+    --color-bg-light-500: #d0d0d0;
+    --color-bg-light-600: #bfbfbf;
+    --color-bg-light-700: #a0a0a0;
+    --color-bg-light-800: #808080;
+    --color-bg-light-900: #606060;
+
+    /* Border */
+    --color-border-50: #f2f2f2;
+    --color-border-100: #d9d9d9;
+    --color-border-200: #bfbfbf;
+    --color-border-300: #a6a6a6;
+    --color-border-400: #8c8c8c;
+    --color-border-500: #737373;
+    --color-border-600: #595959;
+    --color-border-700: #404040;
+    --color-border-800: #262626;
+    --color-border-900: #0d0d0d;
+
+    /* Error */
+    --color-error-50: #ffeaea;
+    --color-error-100: #ffc8c8;
+    --color-error-200: #ffa4a4;
+    --color-error-300: #ff7c7c;
+    --color-error-400: #ff5555;
+    --color-error-500: #ff2e2e;
+    --color-error-600: #e00000;
+    --color-error-700: #b00000;
+    --color-error-800: #800000;
+    --color-error-900: #4d0000;
+  }
