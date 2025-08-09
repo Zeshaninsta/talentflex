@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useToast } from "../../../components/Toast";
 import Link from "next/link";
+import Image from "next/image";
 
 const Signup = () => {
   const [show, setShow] = useState(false);
@@ -105,13 +106,27 @@ const Signup = () => {
                 className="w-full px-3 py-2 border border-primary-100 focus:border-border-600 text-text-dark-900 rounded-sm"
               />
               <span
-                className="absolute right-2 top-2.5 cursor-pointer"
+                className="absolute right-3  cursor-pointer"
                 onClick={() => setShow(!show)}
               >
-                <span
-                  className={`${show ? "bg-error-500" : "bg-accent-500"} text-accent-50 px-3 py-1 rounded-sm cursor-pointer`}
-                >
-                  {show ? "hide " : "show"}
+                <span className={` px-3 py-1 rounded-sm cursor-pointer`}>
+                  {show ? (
+                    <Image
+                      src="/eye.svg"
+                      alt="eye"
+                      width={10}
+                      height={10}
+                      className="w-5 h-5 object-cover object-center"
+                    />
+                  ) : (
+                    <Image
+                      src="/eye-closed.svg"
+                      alt="eye-closed"
+                      width={10}
+                      height={10}
+                      className="w-5 h-5 object-cover object-center"
+                    />
+                  )}
                 </span>
               </span>
             </div>

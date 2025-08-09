@@ -1,12 +1,21 @@
 import { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { PrismaClient, User, Role } from '@prisma/client'
+// import cookie from '@fastify/cookie';
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import dotenv from "dotenv";
 
 dotenv.config();
 const prisma = new PrismaClient()
-const JWT_SECRET = process.env.JWT_SECRET!;
+const JWT_ACCESS_SECRET = process.env.JWT_SECRET!;
+const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET!;
+
+// Utility: Generate Tokens
+const generateTokens = (payload: object) => {
+  const accessToken = jwt.sign(payload, JWT_ACCESS_SECRET, { expiresIn: "15m" });
+  const refreshToken = jwt.sign(payload, JWT_REFRESH_SECRET, { expiresIn: "7d" });
+  return { accessToken, refreshToken };
+};
 
 export async function userRoutes(app: FastifyInstance) {
   // Get all users
@@ -33,7 +42,7 @@ export async function userRoutes(app: FastifyInstance) {
     
     const token = jwt.sign(
       { id: newUser.id, email: newUser.email },
-      JWT_SECRET,
+      JWT_ACCESS_SECRET,
       { expiresIn: "12h" } 
     );
      reply.send({
@@ -49,29 +58,40 @@ export async function userRoutes(app: FastifyInstance) {
   })
 
   // Login User
-  app.post('/users/login', async (request: FastifyRequest<{ Body: { email: string; password:string;} }>, reply: FastifyReply) => {
-    const data = request.body
-    const User = await prisma.user.findUnique( { where: { email:data.email }})
-    if (!User) return reply.status(404).send({ message: 'User is not Found' })
-      const isCheckPassword = await bcrypt.compareSync(data.password, User.password )
-    if(!isCheckPassword)
-       return reply.status(401).send({ message: "Username or password is incorrect" });
+ app.post('/users/login', async (request: FastifyRequest<{ Body: { email: string; password:string;} }>, reply: FastifyReply) => {
+  const { email, password } = request.body;
+  const User = await prisma.user.findUnique({ where: { email } });
 
-    const token = jwt.sign(
-      { id: User.id, email: User.email },
-      JWT_SECRET,
-      { expiresIn: "12h" } 
-    );
-     reply.send({
-      message: "Login successful",
-      token,
-      user: {
-        id: User.id,
-        email: User.email,
-        name: User.name,
-      },
-    });
-  })
+  if (!User) return reply.status(404).send({ message: 'User not found' });
+  const isPasswordCorrect = bcrypt.compareSync(password, User.password);
+  if (!isPasswordCorrect) return reply.status(401).send({ message: 'Invalid credentials' });
+
+  const { accessToken, refreshToken } = generateTokens({ email });
+
+  // Role cookie (readable)
+  const roleCookie = jwt.sign(
+    { email: User.email, role: User.role },
+    process.env.JWT_SECRET,
+    { expiresIn: "7d" }
+  );
+
+  reply
+    .setCookie("refreshToken", refreshToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 7,
+    })
+    .setCookie("userInfo", roleCookie, {
+      httpOnly: false, // frontend can read
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 7,
+    })
+    .send({ accessToken, message: 'Login successful' });
+});
 
   // Update user
   app.put('/users/:id', async (request: FastifyRequest<{ Params: { id: string }, Body: { name?: string; email?: string } }>, reply: FastifyReply) => {
