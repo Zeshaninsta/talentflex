@@ -70,7 +70,7 @@ export async function userRoutes(app: FastifyInstance) {
 
   // Role cookie (readable)
   const roleCookie = jwt.sign(
-    { email: User.email, role: User.role },
+    { id: User.id, email: User.email, role: User.role, name: User.name},
     process.env.JWT_SECRET,
     { expiresIn: "7d" }
   );
@@ -92,6 +92,28 @@ export async function userRoutes(app: FastifyInstance) {
     })
     .send({ accessToken, message: 'Login successful' });
 });
+
+
+// Logout User
+app.post("/users/logout",async (request: FastifyRequest, reply: FastifyReply) => {
+    // Clear both cookies
+    reply
+      .clearCookie("refreshToken", {
+        path: "/",
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "strict",
+      })
+      .clearCookie("userInfo", {
+        path: "/",
+        httpOnly: false,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "strict",
+      })
+      .send({ message: "Logout successful" });
+  }
+);
+
 
   // Update user
   app.put('/users/:id', async (request: FastifyRequest<{ Params: { id: string }, Body: { name?: string; email?: string } }>, reply: FastifyReply) => {

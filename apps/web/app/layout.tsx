@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ToastProvider } from "../components/Toast";
+import AuthProvider from "../context/AuthContext";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -18,9 +19,9 @@ const inter = Inter({
   fallback: ["geistSans"],
 });
 export const metadata: Metadata = {
-  title: "TalentFlex – Empowering Talent and Opportunity",
+  title: "Morphskill – Empowering Talent and Opportunity",
   description:
-    "TalentFlex is a dynamic platform connecting talented individuals with meaningful job opportunities. Discover jobs, connect with employers, and grow your career.",
+    "Morphskill is a dynamic platform connecting talented individuals with meaningful job opportunities. Discover jobs, connect with employers, and grow your career.",
 };
 
 export default function RootLayout({
@@ -31,7 +32,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className}`}>
-        <ToastProvider>{children}</ToastProvider>
+        <AuthProvider>
+          <ToastProvider>{children}</ToastProvider>
+        </AuthProvider>
       </body>
     </html>
   );

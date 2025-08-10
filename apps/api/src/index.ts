@@ -4,6 +4,7 @@ import { PrismaClient } from '@prisma/client';
 import cors from '@fastify/cors';
 import { userRoutes } from './routes/user';
 import cookie from '@fastify/cookie';
+import { JobRoutes } from './routes/jobs';
 const fastify = Fastify({ logger: true });
 fastify.register(cors, {
  origin: true,
@@ -15,7 +16,7 @@ fastify.register(cookie, {
   parseOptions: {}
 });
 
-fastify.register(userRoutes)
+fastify.register(userRoutes, JobRoutes)
 
 const start = async () => {
   try {

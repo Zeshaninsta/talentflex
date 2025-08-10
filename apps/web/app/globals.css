@@ -14,16 +14,19 @@
     --color-primary-900: #001141;
 
     /* Secondary */
-    --color-secondary-50: #fdf6ff;
-    --color-secondary-100: #fbe6ff;
-    --color-secondary-200: #f4cfff;
-    --color-secondary-300: #e89cff;
-    --color-secondary-400: #da6cff;
-    --color-secondary-500: #c92aff;
-    --color-secondary-600: #a300cc;
-    --color-secondary-700: #7c0099;
-    --color-secondary-800: #5c0073;
-    --color-secondary-900: #3d004d;
+    --color-brand-50: #fff5ec;
+    --color-brand-100: #ffe9d3;
+    --color-brand-200: #ffcfa5;
+    --color-brand-300: #ffae6d;
+    --color-brand-400: #ff8032;
+    --color-brand-500: #ff5c0a;
+    --color-brand-600: #fc4100;
+    --color-brand-700: #cc2c02;
+    --color-brand-800: #a1230b;
+    --color-brand-900: #82200c;
+    --color-brand-950: #460c04;
+
+
 
     /* Accent (Green) */
     --color-accent-50: #eafaf1;
@@ -37,29 +40,29 @@
     --color-accent-800: #006642;
     --color-accent-900: #004632;
 
-    /* Text Dark */
-    --color-text-dark-50: #f2f2f2;
-    --color-text-dark-100: #d9d9d9;
-    --color-text-dark-200: #bfbfbf;
-    --color-text-dark-300: #a6a6a6;
-    --color-text-dark-400: #8c8c8c;
-    --color-text-dark-500: #737373;
-    --color-text-dark-600: #595959;
-    --color-text-dark-700: #404040;
-    --color-text-dark-800: #262626;
-    --color-text-dark-900: #0d0d0d;
+    /* Dark */
+    --color-dark-50: #f2f2f2;
+    --color-dark-100: #d9d9d9;
+    --color-dark-200: #bfbfbf;
+    --color-dark-300: #a6a6a6;
+    --color-dark-400: #8c8c8c;
+    --color-dark-500: #737373;
+    --color-dark-600: #595959;
+    --color-dark-700: #404040;
+    --color-dark-800: #262626;
+    --color-dark-900: #0d0d0d;
 
     /* Background Light */
-    --color-bg-light-50: #ffffff;
-    --color-bg-light-100: #fdfdfd;
-    --color-bg-light-200: #f9f9f9;
-    --color-bg-light-300: #f0f0f0;
-    --color-bg-light-400: #e0e0e0;
-    --color-bg-light-500: #d0d0d0;
-    --color-bg-light-600: #bfbfbf;
-    --color-bg-light-700: #a0a0a0;
-    --color-bg-light-800: #808080;
-    --color-bg-light-900: #606060;
+    --color-light-50: #ffffff;
+    --color-light-100: #fdfdfd;
+    --color-light-200: #f9f9f9;
+    --color-light-300: #f0f0f0;
+    --color-light-400: #e0e0e0;
+    --color-light-500: #d0d0d0;
+    --color-light-600: #bfbfbf;
+    --color-light-700: #a0a0a0;
+    --color-light-800: #808080;
+    --color-light-900: #606060;
 
     /* Border */
     --color-border-50: #f2f2f2;

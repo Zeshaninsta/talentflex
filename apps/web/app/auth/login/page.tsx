@@ -1,64 +1,55 @@
 "use client";
 import React, { useState } from "react";
+import Cookies from "js-cookie";
 import { useToast } from "../../../components/Toast";
 import Link from "next/link";
 import Image from "next/image";
+import { useAuth } from "../../../context/AuthContext"; // import your auth hook
+import { useRouter } from "next/navigation";
 
 const LoginPage = () => {
   const [show, setShow] = useState(false);
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
-
+  const [formData, setFormData] = useState({ email: "", password: "" });
   const toast = useToast();
+  const { login } = useAuth(); // get login function from context
+  const router = useRouter();
 
   const handleInputChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     >
   ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
+
   const handleSubmit = async () => {
     try {
       const response = await fetch("http://localhost:3001/users/login", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         credentials: "include",
         body: JSON.stringify(formData),
       });
 
-      const result = await response.json(); // parse the server response
+      const result = await response.json();
 
       if (!response.ok) {
-        // Server returned an error
-        console.error(
-          "Login failed:",
-          result.message || "Something went wrong"
-        );
         toast.error(result.message || "Something went wrong");
         return;
       }
 
-      // ✅ Success
-      console.log("User logged in successfully!", result);
       toast.success("User logged in successfully!");
 
-      // (Optional) Save token or user data
-      if (result.token) {
-        localStorage.setItem("token", result.token);
+      // Instead of passing accessToken, read userInfo cookie which has user data for frontend
+      const userInfoToken = Cookies.get("userInfo");
+      if (userInfoToken) {
+        login(userInfoToken); // update context immediately with correct token
+      } else {
+        toast.error("No token received from server");
       }
 
-      // Clear form
       setFormData({ email: "", password: "" });
     } catch (error) {
-      console.error("Request error:", error);
       toast.error("Unable to connect to the server");
     }
   };

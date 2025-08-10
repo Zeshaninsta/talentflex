@@ -1,11 +1,11 @@
 import React from "react";
 
-const AdminDashboard = () => {
+const EmployerFeed = () => {
   return (
     <div className="flex w-full justify-center items-center min-h-screen">
-      <h1>Welcome to Admin Dashboard</h1>
+      <h1>Welcome to Employer Feed</h1>
     </div>
   );
 };
 
-export default AdminDashboard;
+export default EmployerFeed;
